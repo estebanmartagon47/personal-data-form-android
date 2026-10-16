@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idioma">Langue :</string>
+
+    <string name="hint_nombre">Écrivez ici votre prénom</string>
+    <string name="hint_apellidos">Écrivez ici votre nom de famille</string>
+    <string name="hint_edad">Saisissez votre âge</string>
+
+    <string name="hombre">Homme</string>
+    <string name="mujer">Femme</string>
+
+    <string-array name="estados_civiles">
+        <item>État civil…</item>
+        <item>Célibataire</item>
+        <item>Marié(e)</item>
+        <item>Séparé(e)</item>
+        <item>Veuf/Veuve</item>
+        <item>Autre</item>
+    </string-array>
+
+    <string name="tiene_hijos">Avez-vous des enfants ?</string>
+    <string name="si">Oui</string>
+    <string name="no">Non</string>
+
+    <string name="mostrar_datos">Afficher</string>
+    <string name="reiniciar">Réinitialiser</string>
+
+    <string name="falta_escribir">Il vous manque : %1$s</string>
+    <string name="falta_seleccionar">Veuillez sélectionner : %1$s</string>
+    <string name="campo_nombre">le prénom</string>
+    <string name="campo_apellidos">le nom</string>
+    <string name="campo_edad">l\'âge</string>
+    <string name="campo_genero">le genre</string>
+    <string name="campo_estado_civil">l\'état civil</string>
+    <string name="conjuncion_y">et</string>
+
+    <string name="mensaje_resumen">%1$s, %2$s, %3$s, %4$s %5$s et %6$s.</string>
+    <string name="mayor_edad">personne majeure</string>
+    <string name="menor_edad">personne mineure</string>
+    <string name="texto_hombre">homme</string>
+    <string name="texto_mujer">femme</string>
+    <string-array name="estados_hombre">
+        <item>célibataire</item>
+        <item>marié</item>
+        <item>séparé</item>
+        <item>veuf</item>
+        <item>d\'un autre état civil</item>
+    </string-array>
+    <string-array name="estados_mujer">
+        <item>célibataire</item>
+        <item>mariée</item>
+        <item>séparée</item>
+        <item>veuve</item>
+        <item>d\'un autre état civil</item>
+    </string-array>
+    <string name="con_hijos">avec enfants</string>
+    <string name="sin_hijos">sans enfants</string>
+</resources>

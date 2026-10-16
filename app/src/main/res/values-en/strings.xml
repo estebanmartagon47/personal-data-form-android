@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idioma">Language:</string>
+
+    <string name="hint_nombre">Write your first name here</string>
+    <string name="hint_apellidos">Write your last name here</string>
+    <string name="hint_edad">Enter your age</string>
+
+    <string name="hombre">Male</string>
+    <string name="mujer">Female</string>
+
+    <string-array name="estados_civiles">
+        <item>Marital status…</item>
+        <item>Single</item>
+        <item>Married</item>
+        <item>Separated</item>
+        <item>Widowed</item>
+        <item>Other</item>
+    </string-array>
+
+    <string name="tiene_hijos">Do you have children?</string>
+    <string name="si">Yes</string>
+    <string name="no">No</string>
+
+    <string name="mostrar_datos">Show data</string>
+    <string name="reiniciar">Reset</string>
+
+    <string name="falta_escribir">You still need to write your %1$s</string>
+    <string name="falta_seleccionar">You still need to select your %1$s</string>
+    <string name="campo_nombre">first name</string>
+    <string name="campo_apellidos">last name</string>
+    <string name="campo_edad">age</string>
+    <string name="campo_genero">gender</string>
+    <string name="campo_estado_civil">marital status</string>
+    <string name="conjuncion_y">and</string>
+
+    <string name="mensaje_resumen">%1$s, %2$s, %3$s, %4$s, %5$s, %6$s.</string>
+    <string name="mayor_edad">adult</string>
+    <string name="menor_edad">minor</string>
+    <string name="texto_hombre">man</string>
+    <string name="texto_mujer">woman</string>
+    <string-array name="estados_hombre">
+        <item>single</item>
+        <item>married</item>
+        <item>separated</item>
+        <item>widowed</item>
+        <item>other marital status</item>
+    </string-array>
+    <string-array name="estados_mujer">
+        <item>single</item>
+        <item>married</item>
+        <item>separated</item>
+        <item>widowed</item>
+        <item>other marital status</item>
+    </string-array>
+    <string name="con_hijos">with children</string>
+    <string name="sin_hijos">no children</string>
+</resources>
