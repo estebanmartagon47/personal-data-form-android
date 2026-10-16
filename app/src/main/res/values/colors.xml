@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores de la app Datos personales -->
+    <color name="fondo">#FFFEF7FF</color>       <!-- fondo lila muy claro -->
+    <color name="morado">#FF6750A4</color>      <!-- botones -->
+    <color name="texto_boton">#FFFFFFFF</color> <!-- texto de los botones -->
+    <color name="rojo_error">#FFE53935</color>  <!-- mensaje de datos que faltan -->
 </resources>
