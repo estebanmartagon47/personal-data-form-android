@@ -1,3 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Datos personales</string>
+    <!-- Nombre de la app: no se traduce -->
+    <string name="app_name" translatable="false">Datos personales</string>
+
+    <!-- Selector de idioma: cada idioma escrito en su propia lengua -->
+    <string name="idioma">Idioma:</string>
+    <string-array name="nombres_idioma" translatable="false">
+        <item>Español</item>
+        <item>English</item>
+        <item>Français</item>
+    </string-array>
+    <string-array name="codigos_idioma" translatable="false">
+        <item>es</item>
+        <item>en</item>
+        <item>fr</item>
+    </string-array>
+
+    <!-- Textos internos (hint) de los cuadros de texto -->
+    <string name="hint_nombre">Escriba aquí su nombre</string>
+    <string name="hint_apellidos">Escriba aquí sus apellidos</string>
+    <string name="hint_edad">Ingrese su edad</string>
+
+    <!-- Género (texto de los RadioButton) -->
+    <string name="hombre">Hombre</string>
+    <string name="mujer">Mujer</string>
+
+    <!-- Estado civil: la posición 0 significa "sin elegir" -->
+    <string-array name="estados_civiles">
+        <item>Estado civil…</item>
+        <item>Solter@</item>
+        <item>Casad@</item>
+        <item>Separad@</item>
+        <item>Viud@</item>
+        <item>Otr@</item>
+    </string-array>
+
+    <!-- Hijos -->
+    <string name="tiene_hijos">¿Tiene hijos?</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+
+    <!-- Botones -->
+    <string name="mostrar_datos">Mostrar datos</string>
+    <string name="reiniciar">Reiniciar</string>
+
+    <!-- Mensajes de error (etiqueta roja) -->
+    <string name="falta_escribir">Te falta escribir %1$s</string>
+    <string name="falta_seleccionar">Te falta seleccionar %1$s</string>
+    <string name="campo_nombre">nombre</string>
+    <string name="campo_apellidos">apellidos</string>
+    <string name="campo_edad">edad</string>
+    <string name="campo_genero">género</string>
+    <string name="campo_estado_civil">estado civil</string>
+    <string name="conjuncion_y">y</string>
+
+    <!-- Piezas del mensaje del Toast -->
+    <!-- %1$s apellidos, %2$s nombre, %3$s edad, %4$s género, %5$s estado, %6$s hijos -->
+    <string name="mensaje_resumen">%1$s, %2$s, %3$s, %4$s %5$s y %6$s.</string>
+    <string name="mayor_edad">mayor de edad</string>
+    <string name="menor_edad">menor de edad</string>
+    <string name="texto_hombre">hombre</string>
+    <string name="texto_mujer">mujer</string>
+    <string-array name="estados_hombre">
+        <item>soltero</item>
+        <item>casado</item>
+        <item>separado</item>
+        <item>viudo</item>
+        <item>de otro estado civil</item>
+    </string-array>
+    <string-array name="estados_mujer">
+        <item>soltera</item>
+        <item>casada</item>
+        <item>separada</item>
+        <item>viuda</item>
+        <item>de otro estado civil</item>
+    </string-array>
+    <string name="con_hijos">con hijos</string>
+    <string name="sin_hijos">sin hijos</string>
 </resources>
