@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    LAYOUT HORIZONTAL (carpeta layout-land)
-    Android lo usa automáticamente cuando el móvil está girado.
-    Los controles y sus id son LOS MISMOS que en el vertical; solo cambia cómo se colocan.
-    Raíz: ScrollView, por si en horizontal no cabe y hay que desplazar hacia abajo.
--->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- RAÍZ: FrameLayout con la imagen de fondo y, encima, el formulario en dos columnas -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -13,193 +8,186 @@
     android:background="@color/fondo"
     tools:context=".MainActivity">
 
-    <!--
-        Contenedor principal vertical con tres filas:
-          1) idioma   2) dos columnas de datos   3) mensaje + botones
-        En horizontal hay poco alto y mucho ancho, por eso el relleno es mayor a los lados
-        (24dp) que arriba y abajo (8dp).
-    -->
-    <LinearLayout
+    <!-- Imagen de fondo (si existe drawable-land/fondo.jpg, en horizontal usa esa) -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="24dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="24dp"
-        android:paddingBottom="8dp">
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fondo" />
 
-        <!-- ========== FILA 1: IDIOMA ========== -->
-        <!-- Diferencia con el vertical: layout_gravity="end" lo lleva a la esquina derecha. -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/idioma" />
-
-            <Spinner
-                android:id="@+id/spIdioma"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:entries="@array/nombres_idioma" />
-        </LinearLayout>
-
-        <!-- ========== FILA 2: DOS COLUMNAS ========== -->
-        <!--
-            LinearLayout HORIZONTAL que contiene dos LinearLayout verticales (las columnas).
-            Cada columna tiene layout_width="0dp" y layout_weight="1":
-            el ancho se reparte a partes iguales, mitad y mitad.
-        -->
+        <!-- Contenedor con velo; más relleno a los lados que arriba y abajo -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_margin="12dp"
+            android:background="@color/velo"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="8dp">
 
-            <!-- Columna IZQUIERDA: los tres cuadros de texto.
-                 layout_marginEnd="16dp" separa esta columna de la derecha. -->
+            <!-- FILA 1: idioma, a la derecha -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_gravity="end"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <!-- Nombre: mayúscula al inicio de cada palabra (textCapWords) -->
-                <EditText
-                    android:id="@+id/etNombre"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_nombre"
-                    android:inputType="textPersonName|textCapWords"
-                    android:minHeight="48dp" />
+                    android:text="@string/idioma" />
 
-                <!-- Apellidos: igual que el nombre -->
-                <EditText
-                    android:id="@+id/etApellidos"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_apellidos"
-                    android:inputType="textPersonName|textCapWords"
-                    android:minHeight="48dp" />
-
-                <!-- Edad: solo dígitos (number), máximo 3 cifras -->
-                <EditText
-                    android:id="@+id/etEdad"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_edad"
-                    android:inputType="number"
-                    android:maxLength="3"
-                    android:minHeight="48dp" />
+                <Spinner
+                    android:id="@+id/spIdioma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:entries="@array/nombres_idioma" />
             </LinearLayout>
 
-            <!-- Columna DERECHA: las selecciones (género, estado civil e hijos). -->
+            <!-- FILA 2: dos columnas a partes iguales (0dp + weight 1 cada una) -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
-                <!-- Género: el RadioGroup solo deja marcar uno de los dos -->
-                <RadioGroup
-                    android:id="@+id/rgGenero"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <RadioButton
-                        android:id="@+id/rbHombre"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/hombre" />
-
-                    <RadioButton
-                        android:id="@+id/rbMujer"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/mujer" />
-                </RadioGroup>
-
-                <!-- Estado civil: posición 0 = "Estado civil…" (sin elegir) -->
-                <Spinner
-                    android:id="@+id/spEstadoCivil"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:entries="@array/estados_civiles" />
-
-                <!-- ¿Tiene hijos? + etiqueta Sí/No al lado (empieza en No) -->
+                <!-- Columna izquierda: cuadros de texto -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_marginEnd="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/swHijos"
+                    <EditText
+                        android:id="@+id/etNombre"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="personGivenName"
+                        android:hint="@string/hint_nombre"
+                        android:inputType="textPersonName|textCapWords"
+                        android:minHeight="48dp" />
+
+                    <EditText
+                        android:id="@+id/etApellidos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="personFamilyName"
+                        android:hint="@string/hint_apellidos"
+                        android:inputType="textPersonName|textCapWords"
+                        android:minHeight="48dp" />
+
+                    <EditText
+                        android:id="@+id/etEdad"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_edad"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:minHeight="48dp" />
+                </LinearLayout>
+
+                <!-- Columna derecha: selecciones -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <RadioGroup
+                        android:id="@+id/rgGenero"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:checked="false"
-                        android:text="@string/tiene_hijos" />
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvRespuestaHijos"
+                        <RadioButton
+                            android:id="@+id/rbHombre"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/hombre" />
+
+                        <RadioButton
+                            android:id="@+id/rbMujer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mujer" />
+                    </RadioGroup>
+
+                    <Spinner
+                        android:id="@+id/spEstadoCivil"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:entries="@array/estados_civiles" />
+
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/no" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/swHijos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="false"
+                            android:text="@string/tiene_hijos" />
+
+                        <TextView
+                            android:id="@+id/tvRespuestaHijos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/no" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- FILA 3: mensaje rojo (ocupa el hueco libre) + botones a la derecha -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:ignore="ButtonStyle">
+
+                <TextView
+                    android:id="@+id/tvMensaje"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:freezesText="true"
+                    android:text=""
+                    android:textColor="@color/rojo_error"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMostrar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/morado"
+                    android:text="@string/mostrar_datos"
+                    android:textColor="@color/texto_boton" />
+
+                <Button
+                    android:id="@+id/btnReiniciar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/morado"
+                    android:text="@string/reiniciar"
+                    android:textColor="@color/texto_boton" />
+            </LinearLayout>
+
         </LinearLayout>
-
-        <!-- ========== FILA 3: MENSAJE + BOTONES ========== -->
-        <!--
-            Diferencia con el vertical: el mensaje rojo y los dos botones van en LA MISMA fila.
-            El mensaje tiene layout_width="0dp" + layout_weight="1": ocupa el hueco que sobra,
-            y los botones (wrap_content) miden solo lo que necesita su texto y quedan a la derecha.
-        -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!-- Etiqueta de mensajes: vacía al principio, texto rojo de colors.xml -->
-            <TextView
-                android:id="@+id/tvMensaje"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:freezesText="true"
-                android:text=""
-                android:textColor="@color/rojo_error"
-                android:textSize="16sp" />
-
-            <!-- Botón Mostrar datos -->
-            <Button
-                android:id="@+id/btnMostrar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="@color/morado"
-                android:text="@string/mostrar_datos"
-                android:textColor="@color/texto_boton" />
-
-            <!-- Botón Reiniciar -->
-            <Button
-                android:id="@+id/btnReiniciar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="@color/morado"
-                android:text="@string/reiniciar"
-                android:textColor="@color/texto_boton" />
-        </LinearLayout>
-
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</FrameLayout>

@@ -1,253 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    RAÍZ: ScrollView
-    - Permite desplazar la pantalla hacia abajo si el contenido no cabe (móviles pequeños).
-    - Un ScrollView solo puede tener UN hijo directo: por eso dentro va un único LinearLayout.
-    - xmlns:android y xmlns:tools declaran los "prefijos" que usamos en los atributos.
--->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- RAÍZ: FrameLayout. Apila sus hijos: primero la imagen de fondo y encima el formulario. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo"
     tools:context=".MainActivity">
-    <!--
-        android:id="@+id/main"      → nombre de la vista raíz; MainActivity la busca con R.id.main.
-        match_parent                → ocupa todo el ancho / alto disponible (toda la pantalla).
-        android:background          → color de fondo, sacado de colors.xml (nunca "#..." a mano).
-        tools:context               → solo para Android Studio: indica qué Activity usa este layout.
-    -->
 
-    <!--
-        CONTENEDOR PRINCIPAL: LinearLayout vertical
-        - Coloca todos sus hijos uno debajo de otro, en el orden en que están escritos.
-        - wrap_content de alto: mide lo que midan sus hijos (así el ScrollView sabe si hay que desplazar).
-        - padding="16dp": margen interior para que nada quede pegado al borde de la pantalla.
-    -->
-    <LinearLayout
+    <!-- Imagen de fondo: cubre la pantalla sin deformarse (centerCrop) -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fondo" />
 
-        <!-- ===================== 1. SELECTOR DE IDIOMA ===================== -->
-        <!--
-            LinearLayout horizontal: pone la etiqueta "Idioma:" y el desplegable uno al lado del otro.
-            layout_gravity="center_horizontal" → centra la fila dentro de la pantalla.
-            gravity="center_vertical"          → alinea verticalmente la etiqueta y el desplegable.
-        -->
+    <!-- ScrollView: permite desplazar si el formulario no cabe -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Contenedor del formulario, con capa blanca semitransparente (velo) para leer bien el texto -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_margin="12dp"
+            android:background="@color/velo"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- Etiqueta fija "Idioma:". No necesita id porque el código Java no la usa. -->
-            <TextView
+            <!-- 1. Selector de idioma -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/idioma" />
+                android:layout_gravity="center_horizontal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <!--
-                Spinner = lista desplegable.
-                android:entries → carga las opciones del string-array "nombres_idioma"
-                                  (Español, English, Français) definido en strings.xml.
-                48dp de alto    → tamaño mínimo recomendado para que se pueda pulsar bien con el dedo.
-            -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/idioma" />
+
+                <Spinner
+                    android:id="@+id/spIdioma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:entries="@array/nombres_idioma" />
+            </LinearLayout>
+
+            <!-- 2. Nombre: mayúscula al inicio de cada palabra -->
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="personGivenName"
+                android:hint="@string/hint_nombre"
+                android:inputType="textPersonName|textCapWords"
+                android:minHeight="48dp" />
+
+            <!-- 3. Apellidos: mayúscula al inicio de cada palabra -->
+            <EditText
+                android:id="@+id/etApellidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:autofillHints="personFamilyName"
+                android:hint="@string/hint_apellidos"
+                android:inputType="textPersonName|textCapWords"
+                android:minHeight="48dp" />
+
+            <!-- 4. Edad: solo dígitos, máximo 3 -->
+            <EditText
+                android:id="@+id/etEdad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_edad"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="3"
+                android:minHeight="48dp" />
+
+            <!-- 5. Género: solo se puede marcar uno -->
+            <RadioGroup
+                android:id="@+id/rgGenero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbHombre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hombre" />
+
+                <RadioButton
+                    android:id="@+id/rbMujer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mujer" />
+            </RadioGroup>
+
+            <!-- 6. Estado civil: posición 0 = "Estado civil…" (sin elegir) -->
             <Spinner
-                android:id="@+id/spIdioma"
-                android:layout_width="wrap_content"
+                android:id="@+id/spEstadoCivil"
+                android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:entries="@array/nombres_idioma" />
-        </LinearLayout>
+                android:layout_marginTop="8dp"
+                android:entries="@array/estados_civiles" />
 
-        <!-- ===================== 2. NOMBRE ===================== -->
-        <!--
-            EditText = cuadro de texto donde escribe el usuario.
-            android:hint      → texto gris interno ("Escriba aquí su nombre") que desaparece al escribir.
-            android:inputType → tipo de teclado y comportamiento:
-                textPersonName → teclado pensado para nombres de persona.
-                textCapWords   → pone en MAYÚSCULA la primera letra de cada palabra (lo pide el enunciado).
-                El símbolo | combina las dos opciones.
-            minHeight="48dp"  → altura mínima cómoda para pulsar.
-        -->
-        <EditText
-            android:id="@+id/etNombre"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_nombre"
-            android:inputType="textPersonName|textCapWords"
-            android:minHeight="48dp" />
-
-        <!-- ===================== 3. APELLIDOS ===================== -->
-        <!-- Igual que el nombre. layout_marginTop="8dp" deja un hueco de separación por arriba. -->
-        <EditText
-            android:id="@+id/etApellidos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="@string/hint_apellidos"
-            android:inputType="textPersonName|textCapWords"
-            android:minHeight="48dp" />
-
-        <!-- ===================== 4. EDAD ===================== -->
-        <!--
-            inputType="number" → teclado numérico; solo deja escribir dígitos (ni letras, ni signos, ni decimales).
-            maxLength="3"      → como mucho 3 cifras (hasta 999). Evita números enormes que harían
-                                 fallar Integer.parseInt() en el código Java.
-        -->
-        <EditText
-            android:id="@+id/etEdad"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="@string/hint_edad"
-            android:inputType="number"
-            android:maxLength="3"
-            android:minHeight="48dp" />
-
-        <!-- ===================== 5. GÉNERO ===================== -->
-        <!--
-            RadioGroup = grupo de botones de radio. Garantiza que solo se pueda marcar UNO a la vez:
-            al marcar "Mujer" se desmarca "Hombre" automáticamente.
-            orientation="horizontal" → los dos botones en la misma fila.
-            Ninguno tiene android:checked, así que al abrir la app no hay ninguno marcado.
-        -->
-        <RadioGroup
-            android:id="@+id/rgGenero"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal">
-
-            <!-- Cada RadioButton necesita su propio id: en Java se compara con R.id.rbHombre. -->
-            <RadioButton
-                android:id="@+id/rbHombre"
+            <!-- 7. ¿Tiene hijos? + respuesta Sí/No (empieza en No) -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/hombre" />
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <RadioButton
-                android:id="@+id/rbMujer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/mujer" />
-        </RadioGroup>
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swHijos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="@string/tiene_hijos" />
 
-        <!-- ===================== 6. ESTADO CIVIL ===================== -->
-        <!--
-            Otro Spinner, que carga el string-array "estados_civiles":
-                posición 0 → "Estado civil…" (significa "sin elegir")
-                posición 1 → Solter@, 2 → Casad@, 3 → Separad@, 4 → Viud@, 5 → Otr@
-            Al abrir la app aparece la posición 0, es decir, sin ninguna elección.
-        -->
-        <Spinner
-            android:id="@+id/spEstadoCivil"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:entries="@array/estados_civiles" />
+                <TextView
+                    android:id="@+id/tvRespuestaHijos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/no" />
+            </LinearLayout>
 
-        <!-- ===================== 7. ¿TIENE HIJOS? ===================== -->
-        <!-- Fila horizontal: el interruptor con su pregunta y, al lado, la respuesta Sí / No. -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!--
-                MaterialSwitch = interruptor de Material Design (el de la captura del enunciado).
-                Se escribe con su nombre completo (paquete + clase) porque viene de la librería Material.
-                android:checked="false" → apagado al empezar = "No" por defecto, como pide el enunciado.
-                android:text            → la pregunta "¿Tiene hijos?" que aparece a su izquierda.
-            -->
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/swHijos"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="false"
-                android:text="@string/tiene_hijos" />
-
-            <!--
-                Etiqueta con la respuesta. Empieza en "No" y el código Java la cambia a "Sí"
-                cada vez que se enciende el switch (y a "No" cuando se apaga).
-                layout_marginStart="8dp" → separación con el switch.
-            -->
+            <!-- 8. Etiqueta de mensajes: vacía al principio, texto en rojo -->
             <TextView
-                android:id="@+id/tvRespuestaHijos"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvMensaje"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/no" />
+                android:layout_marginTop="16dp"
+                android:freezesText="true"
+                android:gravity="center"
+                android:text=""
+                android:textColor="@color/rojo_error"
+                android:textSize="18sp" />
+
+            <!-- 9. Botones (tools:ignore quita el aviso de estilo de barra de botones) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                tools:ignore="ButtonStyle">
+
+                <Button
+                    android:id="@+id/btnMostrar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/morado"
+                    android:text="@string/mostrar_datos"
+                    android:textColor="@color/texto_boton" />
+
+                <Button
+                    android:id="@+id/btnReiniciar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/morado"
+                    android:text="@string/reiniciar"
+                    android:textColor="@color/texto_boton" />
+            </LinearLayout>
+
         </LinearLayout>
-
-        <!-- ===================== 8. ETIQUETA DE MENSAJES ===================== -->
-        <!--
-            Aquí se escribe en rojo qué datos faltan ("Te falta escribir nombre, apellidos y edad").
-            android:text=""                    → inicialmente vacía (lo pide el enunciado).
-            android:textColor="@color/rojo_error" → el rojo viene de colors.xml.
-            android:gravity="center"            → texto centrado.
-            android:freezesText="true"          → conserva el mensaje al girar la pantalla o cambiar de idioma.
-            textSize en "sp"                    → unidad para textos; respeta el tamaño de letra del móvil.
-        -->
-        <TextView
-            android:id="@+id/tvMensaje"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:freezesText="true"
-            android:gravity="center"
-            android:text=""
-            android:textColor="@color/rojo_error"
-            android:textSize="18sp" />
-
-        <!-- ===================== 9. BOTONES ===================== -->
-        <!--
-            Fila horizontal con los dos botones.
-            Truco para que midan lo mismo: layout_width="0dp" + layout_weight="1" en cada botón.
-            Así el ancho de la fila se reparte a partes iguales (1 parte para cada uno).
-        -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal">
-
-            <!--
-                Botón "Mostrar datos". En Java se le asigna un OnClickListener que valida
-                los campos y muestra el Toast con el resumen.
-                backgroundTint → color del botón (morado de colors.xml).
-                textColor      → color del texto del botón (blanco de colors.xml).
-                marginEnd      → hueco a su derecha para separarlo del otro botón.
-            -->
-            <Button
-                android:id="@+id/btnMostrar"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/morado"
-                android:text="@string/mostrar_datos"
-                android:textColor="@color/texto_boton" />
-
-            <!--
-                Botón "Reiniciar". En Java su OnClickListener deja todos los controles
-                como al principio: textos vacíos, sin género, estado civil sin elegir e hijos en No.
-            -->
-            <Button
-                android:id="@+id/btnReiniciar"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/morado"
-                android:text="@string/reiniciar"
-                android:textColor="@color/texto_boton" />
-        </LinearLayout>
-
-    </LinearLayout>   <!-- fin del contenedor principal -->
-</ScrollView>         <!-- fin de la raíz -->
+    </ScrollView>
+</FrameLayout>
